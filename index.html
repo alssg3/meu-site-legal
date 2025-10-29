@@ -1,0 +1,441 @@
+<!--
+  Olá! Bem-vindo ao código-fonte do seu primeiro site!
+  Isto é um comentário HTML. Tudo que está entre "<!--" e "-->" é ignorado pelo navegador.
+  Nós usamos comentários para deixar notas para nós mesmos ou para outros programadores (como você!).
+-->
+
+<!-- 
+  A tag <!DOCTYPE html> é a primeira coisa em qualquer página.
+  Ela diz ao navegador: "Ei, este documento é uma página HTML moderna (versão 5)".
+-->
+<!DOCTYPE html>
+
+<!--
+  A tag <html> é a "mãe" de todas as outras tags na página.
+  O atributo 'lang="pt-BR"' diz ao navegador que o idioma principal da página é Português do Brasil.
+  Isso ajuda em coisas como tradução e leitores de tela.
+-->
+<html lang="pt-BR">
+  
+  <!--
+    A tag <head> (cabeça) guarda informações "invisíveis" sobre a página.
+    Elas não aparecem no conteúdo principal, mas são muito importantes.
+    Coisas como o título da aba, estilos (CSS), e metadados ficam aqui.
+  -->
+  <head>
+    
+    <!-- <meta charset="UTF-8">
+      Isso define o "mapa de caracteres" da página.
+      "UTF-8" é um padrão universal que inclui letras, números, emojis, e símbolos de quase todos os idiomas do mundo.
+      Sem isso, acentos como "ã" ou "é" poderiam quebrar.
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- <meta name="viewport" ...>
+      Esta tag é SUPER importante para fazer seu site funcionar bem em celulares.
+      Ela diz ao navegador do celular: "Faça a largura da página ser igual à largura da tela do dispositivo
+      e comece com o zoom no nível 1 (sem zoom)".
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!--
+      A tag <title> define o texto que aparece na aba ou na janela do navegador.
+      Você disse para usar "meu site legal", então combinei com o tema!
+    -->
+    <title>Meu Site Legal - Chainsaw Man</title>
+    
+    <!--
+      A tag <style> é onde nós colocamos nosso código CSS (Cascading Style Sheets).
+      CSS é o que dá "estilo" à sua página: cores, fontes, tamanhos, e layout.
+      Em um projeto grande, isso ficaria em um arquivo separado, mas para aprender,
+      colocar aqui dentro é perfeito!
+    -->
+    <style>
+      
+      /* Este é um comentário CSS. É diferente do comentário HTML!
+        Aqui, estamos selecionando a tag <body> inteira.
+      */
+      body {
+        /* 'margin: 0;' remove qualquer espaçamento padrão que o navegador coloca na página. */
+        margin: 0;
+        
+        /* 'font-family' define a fonte do texto. 'sans-serif' é um tipo de fonte limpa e moderna. */
+        font-family: Arial, Helvetica, sans-serif;
+        
+        /* 'background-color' define a cor de fundo. Eu escolhi um cinza bem escuro (#222). */
+        background-color: #222222;
+        
+        /* 'color' define a cor do TEXTO principal. Um cinza claro (#f0f0f0) funciona bem no fundo escuro. */
+        color: #f0f0f0;
+        
+        /* 'line-height' controla o espaço entre as linhas de texto, tornando a leitura mais fácil. */
+        line-height: 1.6;
+      }
+      
+      /* Aqui, selecionamos a tag <header>.
+        O <header> é usado para o topo do site, como o título principal.
+      */
+      header {
+        /* Esta é a nossa cor de destaque! Um laranja "motosserra" (#FF6600). */
+        background-color: #FF6600;
+        
+        /* Como o fundo do header é laranja-claro, mudamos a cor do texto para preto (#111). */
+        color: #111111;
+        
+        /* 'padding' dá um espaçamento INTERNO ao elemento. Pense nisso como o "recheio" da caixa. */
+        padding: 20px;
+        
+        /* 'text-align' alinha o texto. 'center' centraliza! */
+        text-align: center;
+      }
+
+      /* Selecionando a tag <h1> (o título principal).
+      */
+      h1 {
+        /* Removemos a margem padrão do h1 para ele ficar mais bonito no header. */
+        margin: 0;
+        /* 'font-size' muda o tamanho do texto. */
+        font-size: 2.5em; /* 'em' é uma unidade de medida relativa ao tamanho da fonte padrão. */
+      }
+
+      /* Selecionando a tag <main>.
+        É aqui que o conteúdo principal da sua página (artigos, seções) deve ficar.
+      */
+      main {
+        /* 'padding' para o conteúdo não grudar nas bordas da tela. */
+        padding: 20px;
+        
+        /* 'max-width' define uma largura máxima. Isso impede que o seu site
+           fique "esticado" demais em telas muito grandes, melhorando a leitura. */
+        max-width: 900px;
+        
+        /* 'margin: 20px auto;' é um truque! '20px' dá espaço em cima/baixo,
+           e 'auto' centraliza o elemento na horizontal. */
+        margin: 20px auto;
+      }
+
+      /* Selecionando todas as tags <h2> (subtítulos).
+      */
+      h2 {
+        /* Colocamos a cor de destaque no subtítulo. */
+        color: #FF6600;
+        
+        /* 'border-bottom' cria uma linha na parte de baixo do elemento.
+           '2px' é a espessura, 'solid' é o tipo da linha, e '#555' é a cor. */
+        border-bottom: 2px solid #555;
+        
+        /* Espaçamento interno na parte de baixo para a linha não grudar no texto. */
+        padding-bottom: 5px;
+      }
+
+      /* Esta é uma "classe". Em HTML, podemos marcar tags com 'class="nome-da-classe"'.
+        No CSS, usamos um PONTO (.) para selecionar essa classe.
+        Isso nos permite estilizar vários elementos da mesma forma.
+      */
+      .card-container {
+        /* 'display: flex;' é uma ferramenta de layout moderna e poderosa!
+           Ela nos permite alinhar elementos facilmente. */
+        display: flex;
+        
+        /* 'flex-wrap: wrap;' diz ao flexbox: "Se os itens não couberem na mesma linha,
+           jogue-os para a linha de baixo". Essencial para celulares! */
+        flex-wrap: wrap;
+        
+        /* 'gap' cria um espaço ENTRE os itens dentro do container flex. */
+        gap: 20px;
+        
+        /* 'justify-content' alinha os itens no eixo principal (horizontal, neste caso). */
+        justify-content: center;
+      }
+      
+      /*
+        Selecionando a classe ".card".
+        Cada um dos nossos "cards" de personagem terá esse estilo.
+      */
+      .card {
+        /* Um fundo cinza um pouco mais claro que o fundo da página. */
+        background-color: #333333;
+        
+        /* 'border' cria uma borda ao redor do elemento. */
+        border: 1px solid #555555;
+        
+        /* 'border-radius' arredonda as bordas do elemento. Fica mais bonito! */
+        border-radius: 8px;
+        
+        /* Espaçamento interno. */
+        padding: 15px;
+        
+        /* 'flex-basis' diz ao item flex qual seu tamanho "ideal" antes de crescer ou encolher. */
+        flex-basis: 250px;
+        
+        /* 'flex-grow: 1;' permite que o item "cresça" para ocupar espaço sobrando. */
+        flex-grow: 1;
+        
+        /* 'box-shadow' adiciona uma sombra. Dá um efeito de "profundidade". */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Selecionando os <h3> (títulos dos cards) DENTRO de um .card */
+      .card h3 {
+        /* Cor de destaque para o nome do personagem. */
+        color: #FF6600;
+        /* Tirando a margem de cima para grudar no topo do card. */
+        margin-top: 0;
+      }
+
+      /*
+        Selecionando a tag <button> (botão).
+      */
+      button {
+        /* Cor de fundo laranja! */
+        background-color: #FF6600;
+        
+        /* Texto preto para contrastar. */
+        color: #111111;
+        
+        /* 'border: none;' remove a borda feia que os navegadores colocam por padrão. */
+        border: none;
+        
+        /* Espaçamento interno para o botão não ficar "apertado". */
+        padding: 12px 24px;
+        
+        /* Tamanho da fonte do texto do botão. */
+        font-size: 16px;
+        
+        /* 'font-weight: bold;' deixa o texto em negrito. */
+        font-weight: bold;
+        
+        /* Arredondando as bordas. */
+        border-radius: 5px;
+        
+        /* 'cursor: pointer;' muda o cursor do mouse para uma "mãozinha" quando
+           passamos por cima do botão, indicando que é clicável. */
+        cursor: pointer;
+        
+        /* 'transition' cria uma animação suave. Aqui, estamos animando a
+           mudança de 'background-color' e 'transform' por 0.3 segundos. */
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      
+      /*
+        Isso é um "pseudo-seletor".
+        Ele seleciona o botão APENAS quando o mouse está EM CIMA dele.
+      */
+      button:hover {
+        /* Escurecemos um pouco o laranja para dar um feedback visual. */
+        background-color: #dd5500;
+        
+        /* 'transform: scale(1.05);' faz o botão aumentar um pouquinho de tamanho (5%). */
+        transform: scale(1.05);
+      }
+
+      /* Isso é um "ID". Em HTML, damos 'id="nome-do-id"' para UMA ÚNICA tag.
+        No CSS, usamos a CERQUILHA (#) para selecionar um ID.
+        É aqui que nossa "curiosidade" vai aparecer.
+      */
+      #fact-display {
+        /* Texto centralizado. */
+        text-align: center;
+        /* Espaço acima dele. */
+        margin-top: 20px;
+        /* Deixamos o texto em itálico. */
+        font-style: italic;
+        /* Cor mais clara para se destacar. */
+        color: #ffc;
+        /* Altura mínima para evitar que o layout "pule" quando o texto aparecer. */
+        min-height: 2em;
+      }
+      
+      /* Selecionando a tag <footer> (rodapé). */
+      footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+        /* Um fundo preto para separar bem do resto. */
+        background-color: #111111;
+        /* Texto menorzinho para o rodapé. */
+        font-size: 0.9em;
+        color: #888;
+      }
+      
+    </style>
+  </head>
+  
+  <!--
+    A tag <body> é onde TODO o conteúdo VISÍVEL do seu site fica.
+    Textos, imagens, botões, etc.
+  -->
+  <body>
+    
+    <!-- <header> é uma tag "semântica". Ela diz ao navegador e ao Google
+         que este é o cabeçalho, o topo do site. -->
+    <header>
+      <!-- <h1> é a tag de título mais importante da página. Use apenas uma! -->
+      <h1>Mundo de Chainsaw Man</h1>
+      
+      <!-- <p> é a tag para parágrafos de texto. -->
+      <p>Um site criado por: meu site legal</p>
+    </header>
+    
+    <!-- <main> é outra tag semântica. Ela envolve o conteúdo principal. -->
+    <main>
+      <!-- <h2> é um subtítulo, menos importante que o <h1>. -->
+      <h2>O que é Chainsaw Man?</h2>
+      <p>
+        Chainsaw Man é uma série de mangá e anime criada por Tatsuki Fujimoto.
+        A história se passa em um mundo onde "Demônios" nascem dos medos humanos.
+        A trama segue Denji, um jovem extremamente pobre que, após um evento trágico,
+        se funde com seu cachorro-demônio, Pochita, e ganha a habilidade de
+        transformar partes do seu corpo em motosserras.
+      </p>
+      
+      <h2>Personagens Principais</h2>
+      
+      <!-- 
+        <div class="card-container">
+        <div> é uma "divisão" ou "caixa" genérica. É a tag mais comum para
+        organizar o layout. Demos a ela uma classe para aplicar nosso estilo CSS!
+      -->
+      <div class="card-container">
+        
+        <!-- 
+          Este é o nosso primeiro "card".
+          Observe a classe "card" que definimos no CSS.
+        -->
+        <div class="card">
+          <!-- <h3> é um subtítulo, menos importante que o <h2>. -->
+          <h3>Denji (O Homem-Motosserra)</h3>
+          <p>
+            O protagonista. Seus sonhos são simples: comer pão com geleia e ter
+            uma vida normal. Ele se torna um Caçador de Demônios da Segurança
+            Pública para alcançar esses sonhos.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3>Makima</h3>
+          <p>
+            Uma Caçadora de Demônios de alto escalão e a líder do esquadrão
+            experimental de Denji. Ela é misteriosa, calma e controladora.
+            Denji rapidamente se apaixona por ela.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3>Power (A Demônio do Sangue)</h3>
+          <p>
+            Uma "Possuída", um demônio que assumiu o controle de um corpo humano.
+            Ela é caótica, egoísta e barulhenta, mas forma uma amizade
+            complicada com Denji e Aki.
+          </p>
+        </div>
+
+      </div> <!-- Fim do .card-container -->
+      
+      <!-- <section> é mais uma tag semântica. Usamos para agrupar
+           uma seção específica do site, como esta parte interativa. -->
+      <section style="text-align: center; margin-top: 40px;">
+        
+        <h2>Curiosidade Aleatória!</h2>
+        <p>Clique no botão para "puxar a corda" e ver uma frase!</p>
+        
+        <!-- 
+          <button> cria um botão clicável.
+          Demos a ele um 'id="fact-button"'. O ID é como um "CPF" para a tag,
+          é único na página. Vamos usá-lo no JavaScript!
+        -->
+        <button id="fact-button">VROOOM! (Clique aqui!)</button>
+        
+        <!--
+          Este parágrafo começa vazio.
+          Vamos usar JavaScript para colocar texto aqui.
+          Demos a ele o ID "fact-display".
+        -->
+        <p id="fact-display"></p>
+        
+      </section>
+      
+    </main>
+    
+    <!-- <footer> é a tag semântica para o rodapé do site. -->
+    <footer>
+      <p>Site de fã criado para fins educacionais. Chainsaw Man © Tatsuki Fujimoto.</p>
+      <p>Feito com ❤️ pelo Gemini e por você!</p>
+    </footer>
+
+    <!--
+      A tag <script> é onde colocamos nosso código JavaScript.
+      JavaScript é o que dá "comportamento" e "interatividade" ao site.
+      Nós geralmente a colocamos no final do <body> para que a página
+      HTML carregue primeiro, e só depois o script seja executado.
+    -->
+    <script>
+      
+      /*
+        Este é um comentário JavaScript!
+        Tudo aqui dentro é lógica de programação.
+      */
+      
+      // --- PASSO 1: Encontrar os elementos HTML que vamos usar ---
+
+      // 'const' cria uma variável, um "apelido" para guardar algo.
+      // 'document.getElementById(...)' é o comando para o JavaScript
+      // procurar um elemento na página pelo seu ID.
+      
+      // Guardando o botão que tem o ID "fact-button"
+      const quoteButton = document.getElementById('fact-button');
+      
+      // Guardando o parágrafo que tem o ID "fact-display"
+      const quoteDisplay = document.getElementById('fact-display');
+      
+      
+      // --- PASSO 2: Criar nossos dados ---
+      
+      // Vamos criar uma lista (chamada de "array") de frases/curiosidades.
+      // Um array é uma coleção de itens guardados dentro de colchetes [].
+      const quotes = [
+        "Eu quero... comer pão com geleia!",
+        "VROOOM VROOOM!",
+        "O Demônio do Futuro é DEMAIS!",
+        "Miau.",
+        "Bang!",
+        "Pochita é o melhor amigo do homem (e demônio)."
+      ];
+      
+
+      // --- PASSO 3: Criar uma "função" ---
+      
+      // 'function' declara um bloco de código que podemos "chamar" quando quisermos.
+      // Demos a ela o nome de 'showRandomQuote'.
+      function showRandomQuote() {
+        
+        // 'Math.random()' gera um número aleatório entre 0 e 0.99...
+        // 'quotes.length' nos diz quantos itens temos na lista (neste caso, 6).
+        // Multiplicando os dois, temos um número entre 0 e 5.99...
+        // 'Math.floor(...)' arredonda o número PARA BAIXO.
+        // O resultado é um número aleatório: 0, 1, 2, 3, 4 ou 5.
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        
+        // Agora, pegamos a frase da nossa lista 'quotes' usando esse número aleatório.
+        const randomQuote = quotes[randomIndex];
+        
+        // Finalmente, usamos '.textContent' para mudar o texto do nosso
+        // parágrafo 'quoteDisplay' para a frase que sorteamos.
+        quoteDisplay.textContent = randomQuote;
+      }
+      
+      
+      // --- PASSO 4: Fazer o botão "ouvir" o clique ---
+      
+      // 'addEventListener' é como dizer: "Ei, botão, fique atento!"
+      // O primeiro argumento, 'click', é o evento que ele deve "ouvir".
+      // O segundo argumento, 'showRandomQuote', é a FUNÇÃO que ele deve
+      // executar QUANDO o clique acontecer.
+      quoteButton.addEventListener('click', showRandomQuote);
+      
+    </script>
+    
+  </body>
+  
+</html>
+<!-- Fim do documento HTML. Parabéns por chegar até aqui! -->
